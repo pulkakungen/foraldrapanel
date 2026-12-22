@@ -65,16 +65,83 @@ function isJulstadActive(date = new Date()) {
 }
 
 const JULSTAD_ROOMS = [
-  { id: "vardagsrummet", title: "Vardagsrummet", emoji: "🛋️", taskIds: ["jul-plocka", "jul-damma", "jul-torka-ytor", "jul-dammsuga", "jul-moppa", "jul-piffa", "jul-pynta"] },
-  { id: "rosa-rummet", title: "Rosa rummet", emoji: "🌸", taskIds: ["jul-rosa-plocka", "jul-rosa-damma", "jul-rosa-bokhyllor", "jul-rosa-torka-ytor", "jul-rosa-dammsuga", "jul-rosa-moppa", "jul-rosa-piffa", "jul-rosa-pynta"] },
-  { id: "badrummet", title: "Badrummet", emoji: "🚿", taskIds: ["jul-bad-plocka", "jul-bad-damma", "jul-bad-silar", "jul-bad-matta-ut", "jul-bad-golv", "jul-bad-spegel", "jul-bad-toalett", "jul-bad-handfat", "jul-bad-dammsuga", "jul-bad-moppa", "jul-bad-pynta", "jul-bad-tillbaka"] },
-  { id: "ytterhallen", title: "Ytterhallen", emoji: "🥾", taskIds: ["jul-ytter-ut", "jul-ytter-damma", "jul-ytter-dammsuga", "jul-ytter-moppa", "jul-ytter-skor"] },
-  { id: "inre-hallen", title: "Inre hallen", emoji: "🚪", taskIds: ["jul-inre-plocka", "jul-inre-damma", "jul-inre-dammsuga", "jul-inre-moppa", "jul-inre-skor"] },
-  { id: "trappan", title: "Trappan upp", emoji: "🪜", taskIds: ["jul-trappa-damma", "jul-trappa-dammsuga", "jul-trappa-moppa"] },
-  { id: "koket", title: "Köket", emoji: "🍽️", taskIds: ["jul-kok-plocka", "jul-kok-skap", "jul-kok-kakel", "jul-kok-dammsuga", "jul-kok-moppa", "jul-kok-pynta"] },
-  { id: "badrummet-uppe", title: "Badrummet där uppe", emoji: "🛁", taskIds: ["jul-baduppe-matta", "jul-baduppe-plocka", "jul-baduppe-handfat", "jul-baduppe-spegel", "jul-baduppe-dammsuga", "jul-baduppe-moppa"] },
-  { id: "sassas-rum", title: "Sassas rum", emoji: "🛏️", visibleFrom: new Date(2026, 11, 22, 18, 0, 0), taskIds: ["jul-sassa-plocka", "jul-sassa-damma", "jul-sassa-dammsuga", "jul-sassa-moppa"] }
+  { id: "vardagsrummet", title: "Vardagsrummet", emoji: "🛋️", tasks: [
+    { id: "jul-plocka", emoji: "🧺", text: "Plocka undan" },
+    { id: "jul-damma", emoji: "🕸️", text: "Damma, från taket och neråt" },
+    { id: "jul-torka-ytor", emoji: "🧽", text: "Dammtorka och torka ytor" },
+    { id: "jul-dammsuga", emoji: "🧹", text: "Dammsuga" },
+    { id: "jul-moppa", emoji: "🪣", text: "Moppa golvet" },
+    { id: "jul-piffa", emoji: "🛋️", text: "Piffa (vik filtar, fluffa kuddar)" },
+    { id: "jul-pynta", emoji: "🎄", text: "Pynta" }
+  ] },
+  { id: "rosa-rummet", title: "Rosa rummet", emoji: "🌸", tasks: [
+    { id: "jul-rosa-plocka", emoji: "🧺", text: "Plocka undan" },
+    { id: "jul-rosa-damma", emoji: "🕸️", text: "Damma, från taket och neråt" },
+    { id: "jul-rosa-bokhyllor", emoji: "📚", text: "Damma och ställ i ordning bokhyllorna" },
+    { id: "jul-rosa-torka-ytor", emoji: "🧽", text: "Dammtorka och torka ytor" },
+    { id: "jul-rosa-dammsuga", emoji: "🧹", text: "Dammsuga" },
+    { id: "jul-rosa-moppa", emoji: "🪣", text: "Moppa golvet" },
+    { id: "jul-rosa-piffa", emoji: "🛋️", text: "Piffa (vik filtar, fluffa kuddar)" },
+    { id: "jul-rosa-pynta", emoji: "🎄", text: "Pynta" }
+  ] },
+  { id: "badrummet", title: "Badrummet", emoji: "🚿", tasks: [
+    { id: "jul-bad-plocka", emoji: "🧺", text: "Plocka undan" },
+    { id: "jul-bad-damma", emoji: "🕸️", text: "Damma" },
+    { id: "jul-bad-silar", emoji: "🕳️", text: "Tömma silar" },
+    { id: "jul-bad-matta-ut", emoji: "📤", text: "Ta ut mattan" },
+    { id: "jul-bad-golv", emoji: "🧹", text: "Töm golvet" },
+    { id: "jul-bad-spegel", emoji: "🪞", text: "Putsa spegel och duschdörr" },
+    { id: "jul-bad-toalett", emoji: "🚽", text: "Toalett" },
+    { id: "jul-bad-handfat", emoji: "🚰", text: "Handfat" },
+    { id: "jul-bad-dammsuga", emoji: "🧹", text: "Dammsuga" },
+    { id: "jul-bad-moppa", emoji: "🪣", text: "Moppa" },
+    { id: "jul-bad-pynta", emoji: "🎄", text: "Pynta" },
+    { id: "jul-bad-tillbaka", emoji: "📥", text: "Tillbaka med saker och mattan" }
+  ] },
+  { id: "ytterhallen", title: "Ytterhallen", emoji: "🥾", tasks: [
+    { id: "jul-ytter-ut", emoji: "👟", text: "Allt ut (utomhus)" },
+    { id: "jul-ytter-damma", emoji: "🕸️", text: "Damma" },
+    { id: "jul-ytter-dammsuga", emoji: "🧹", text: "Dammsuga" },
+    { id: "jul-ytter-moppa", emoji: "🪣", text: "Moppa" },
+    { id: "jul-ytter-skor", emoji: "👞", text: "Skor och jackor i ordning" }
+  ] },
+  { id: "inre-hallen", title: "Inre hallen", emoji: "🚪", tasks: [
+    { id: "jul-inre-plocka", emoji: "🧺", text: "Plocka undan" },
+    { id: "jul-inre-damma", emoji: "🕸️", text: "Damma" },
+    { id: "jul-inre-dammsuga", emoji: "🧹", text: "Dammsuga" },
+    { id: "jul-inre-moppa", emoji: "🪣", text: "Moppa" },
+    { id: "jul-inre-skor", emoji: "👞", text: "Ställ skorna i ordning" }
+  ] },
+  { id: "trappan", title: "Trappan upp till andra våningen", emoji: "🪜", tasks: [
+    { id: "jul-trappa-damma", emoji: "🕸️", text: "Damma" },
+    { id: "jul-trappa-dammsuga", emoji: "🧹", text: "Dammsuga" },
+    { id: "jul-trappa-moppa", emoji: "🪣", text: "Moppa" }
+  ] },
+  { id: "koket", title: "Köket", emoji: "🍽️", tasks: [
+    { id: "jul-kok-plocka", emoji: "🧺", text: "Plocka undan" },
+    { id: "jul-kok-skap", emoji: "🚪", text: "Torka alla skåp" },
+    { id: "jul-kok-kakel", emoji: "🧽", text: "Torka kakel och bänkar" },
+    { id: "jul-kok-dammsuga", emoji: "🧹", text: "Dammsug" },
+    { id: "jul-kok-moppa", emoji: "🪣", text: "Moppa" },
+    { id: "jul-kok-pynta", emoji: "🎄", text: "Pynta" }
+  ] },
+  { id: "badrummet-uppe", title: "Badrummet där uppe", emoji: "🛁", tasks: [
+    { id: "jul-baduppe-matta", emoji: "📤", text: "Ta ut mattan" },
+    { id: "jul-baduppe-plocka", emoji: "🧺", text: "Plocka undan" },
+    { id: "jul-baduppe-handfat", emoji: "🚰", text: "Handfat" },
+    { id: "jul-baduppe-spegel", emoji: "🪞", text: "Spegel" },
+    { id: "jul-baduppe-dammsuga", emoji: "🧹", text: "Dammsuga" },
+    { id: "jul-baduppe-moppa", emoji: "🪣", text: "Moppa" }
+  ] },
+  { id: "sassas-rum", title: "Sassas rum", emoji: "🛏️", visibleFrom: new Date(2026, 11, 22, 18, 0, 0), tasks: [
+    { id: "jul-sassa-plocka", emoji: "🧺", text: "Plocka undan" },
+    { id: "jul-sassa-damma", emoji: "🕸️", text: "Damma" },
+    { id: "jul-sassa-dammsuga", emoji: "🧹", text: "Dammsuga" },
+    { id: "jul-sassa-moppa", emoji: "🪣", text: "Moppa" }
+  ] }
 ];
+
+let julstadData = null;
 
 async function loadJulstad() {
   if (!isJulstadActive()) return null;
@@ -87,6 +154,29 @@ async function loadJulstad() {
   }
 }
 
+async function toggleJulstadTask(id, wasDone) {
+  const done = !wasDone;
+  // optimistisk uppdatering, så det känns direkt, rättas till av svaret
+  julstadData = julstadData || { done: {}, rewarded: {}, stars: 0 };
+  julstadData.done = { ...julstadData.done };
+  if (done) julstadData.done[id] = true;
+  else delete julstadData.done[id];
+  renderJulstad(julstadData);
+
+  try {
+    const res = await fetch(JULSTAD_WORKER_URL + "/julstad/toggle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ taskId: id, done })
+    });
+    if (!res.ok) return;
+    julstadData = await res.json();
+    renderJulstad(julstadData);
+  } catch (e) {
+    // ingen uppkoppling, den optimistiska ändringen får stå kvar tills vidare
+  }
+}
+
 function renderJulstad(data) {
   const card = document.getElementById("julstad-card");
   if (!isJulstadActive() || !data) {
@@ -94,6 +184,7 @@ function renderJulstad(data) {
     return;
   }
   card.hidden = false;
+  julstadData = data;
 
   const done = data.done || {};
   const stars = data.stars || 0;
@@ -101,15 +192,29 @@ function renderJulstad(data) {
   const starsTillNext = stars % 5;
 
   const rooms = JULSTAD_ROOMS.filter((r) => !r.visibleFrom || new Date() >= r.visibleFrom);
-  const rows = rooms
+  const roomsHTML = rooms
     .map((room) => {
-      const doneCount = room.taskIds.filter((id) => done[id]).length;
-      const klart = doneCount === room.taskIds.length;
+      const doneInRoom = room.tasks.filter((t) => done[t.id]).length;
+      const kvar = room.tasks.length - doneInRoom;
+      const tasksHTML = room.tasks
+        .map((t, i) => {
+          const isDone = !!done[t.id];
+          const locked = !isDone && room.tasks.slice(0, i).some((prev) => !done[prev.id]);
+          return `
+          <li class="julstad-task${isDone ? " done" : ""}${locked ? " locked" : ""}" data-id="${t.id}" data-done="${isDone}">
+            <span class="julstad-task-check">${isDone ? "✓" : locked ? "🔒" : ""}</span>
+            <span class="julstad-task-text"><span class="julstad-task-emoji">${t.emoji}</span>${t.text}</span>
+          </li>`;
+        })
+        .join("");
       return `
-        <div class="julstad-room-row">
-          <span class="julstad-room-emoji">${room.emoji}</span>
-          <span class="julstad-room-title">${room.title}</span>
-          <span class="pill${klart ? " on" : ""}">${doneCount}/${room.taskIds.length}${klart ? " ✓" : ""}</span>
+        <div class="julstad-room">
+          <div class="julstad-room-header">
+            <span class="julstad-room-emoji">${room.emoji}</span>
+            <span class="julstad-room-title">${room.title}</span>
+            <span class="pill${kvar === 0 ? " on" : ""}">${kvar === 0 ? "Klart! ✓" : kvar + " kvar"}</span>
+          </div>
+          <ul class="julstad-task-list">${tasksHTML}</ul>
         </div>`;
     })
     .join("");
@@ -121,8 +226,15 @@ function renderJulstad(data) {
       <span class="spacer"></span>
     </div>
     <div class="julstad-stars-row">⭐ ${stars} stjärnor samlade, ${tomtar} skumtomtar intjänade (${starsTillNext}/5 till nästa)</div>
-    <div class="julstad-room-rows">${rows}</div>
+    ${roomsHTML}
   `;
+
+  card.querySelectorAll(".julstad-task").forEach((li) => {
+    li.addEventListener("click", () => {
+      if (li.classList.contains("locked")) return;
+      toggleJulstadTask(li.dataset.id, li.dataset.done === "true");
+    });
+  });
 }
 
 let adminKey = localStorage.getItem(KEY_STORAGE) || "";
