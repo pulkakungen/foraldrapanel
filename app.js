@@ -69,7 +69,7 @@ const JULSTAD_ROOMS = [
   { id: "rosa-rummet", title: "Rosa rummet", emoji: "🌸", taskIds: ["jul-rosa-plocka", "jul-rosa-damma", "jul-rosa-bokhyllor", "jul-rosa-torka-ytor", "jul-rosa-dammsuga", "jul-rosa-moppa", "jul-rosa-piffa", "jul-rosa-pynta"] },
   { id: "badrummet", title: "Badrummet", emoji: "🚿", taskIds: ["jul-bad-plocka", "jul-bad-damma", "jul-bad-silar", "jul-bad-matta-ut", "jul-bad-golv", "jul-bad-spegel", "jul-bad-toalett", "jul-bad-handfat", "jul-bad-dammsuga", "jul-bad-moppa", "jul-bad-pynta", "jul-bad-tillbaka"] },
   { id: "ytterhallen", title: "Ytterhallen", emoji: "🥾", taskIds: ["jul-ytter-ut", "jul-ytter-damma", "jul-ytter-dammsuga", "jul-ytter-moppa", "jul-ytter-skor"] },
-  { id: "inre-hallen", title: "Inre hallen", emoji: "🚪", taskIds: ["jul-inre-plocka", "jul-inre-damma", "jul-inre-dammsuga", "jul-inre-moppa"] },
+  { id: "inre-hallen", title: "Inre hallen", emoji: "🚪", taskIds: ["jul-inre-plocka", "jul-inre-damma", "jul-inre-dammsuga", "jul-inre-moppa", "jul-inre-skor"] },
   { id: "trappan", title: "Trappan upp", emoji: "🪜", taskIds: ["jul-trappa-damma", "jul-trappa-dammsuga", "jul-trappa-moppa"] },
   { id: "koket", title: "Köket", emoji: "🍽️", taskIds: ["jul-kok-plocka", "jul-kok-skap", "jul-kok-kakel", "jul-kok-dammsuga", "jul-kok-moppa", "jul-kok-pynta"] },
   { id: "badrummet-uppe", title: "Badrummet där uppe", emoji: "🛁", taskIds: ["jul-baduppe-matta", "jul-baduppe-plocka", "jul-baduppe-handfat", "jul-baduppe-spegel", "jul-baduppe-dammsuga", "jul-baduppe-moppa"] },
