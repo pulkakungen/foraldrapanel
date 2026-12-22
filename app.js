@@ -67,7 +67,7 @@ function isJulstadActive(date = new Date()) {
 const JULSTAD_ROOMS = [
   { id: "vardagsrummet", title: "Vardagsrummet", emoji: "🛋️", taskIds: ["jul-plocka", "jul-damma", "jul-torka-ytor", "jul-dammsuga", "jul-moppa", "jul-piffa", "jul-pynta"] },
   { id: "rosa-rummet", title: "Rosa rummet", emoji: "🌸", taskIds: ["jul-rosa-plocka", "jul-rosa-damma", "jul-rosa-bokhyllor", "jul-rosa-torka-ytor", "jul-rosa-dammsuga", "jul-rosa-moppa", "jul-rosa-piffa", "jul-rosa-pynta"] },
-  { id: "badrummet", title: "Badrummet", emoji: "🚿", taskIds: ["jul-bad-plocka", "jul-bad-silar", "jul-bad-matta-ut", "jul-bad-golv", "jul-bad-spegel", "jul-bad-toalett", "jul-bad-handfat", "jul-bad-dammsuga", "jul-bad-moppa", "jul-bad-pynta", "jul-bad-tillbaka"] },
+  { id: "badrummet", title: "Badrummet", emoji: "🚿", taskIds: ["jul-bad-plocka", "jul-bad-damma", "jul-bad-silar", "jul-bad-matta-ut", "jul-bad-golv", "jul-bad-spegel", "jul-bad-toalett", "jul-bad-handfat", "jul-bad-dammsuga", "jul-bad-moppa", "jul-bad-pynta", "jul-bad-tillbaka"] },
   { id: "ytterhallen", title: "Ytterhallen", emoji: "🥾", taskIds: ["jul-ytter-ut", "jul-ytter-damma", "jul-ytter-dammsuga", "jul-ytter-moppa", "jul-ytter-skor"] },
   { id: "inre-hallen", title: "Inre hallen", emoji: "🚪", taskIds: ["jul-inre-plocka", "jul-inre-damma", "jul-inre-dammsuga", "jul-inre-moppa"] },
   { id: "trappan", title: "Trappan upp", emoji: "🪜", taskIds: ["jul-trappa-damma", "jul-trappa-dammsuga", "jul-trappa-moppa"] },
