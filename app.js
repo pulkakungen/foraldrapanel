@@ -51,6 +51,80 @@ const APPS = [
 // Så här visas belöningen i uppgiftslistan.
 const BELONING = { food: "mat", love: "kärlek", both: "mat + kärlek", none: "inget" };
 
+/* ---------------------------------------------------------
+   Julstäd: tillfälligt, delat mellan Sassas, Olles och Emils
+   appar via Sassibrass egen worker. 22-24 dec, julafton kl 17.
+   Samma rum och taskId:n som i barnens appar, se Sassibrass app.js.
+   --------------------------------------------------------- */
+const JULSTAD_WORKER_URL = "https://sassibrass-push.bella-sassibrass.workers.dev";
+
+function isJulstadActive(date = new Date()) {
+  const start = new Date(2026, 11, 22, 0, 0, 0);
+  const end = new Date(2026, 11, 24, 17, 0, 0);
+  return date >= start && date <= end;
+}
+
+const JULSTAD_ROOMS = [
+  { id: "vardagsrummet", title: "Vardagsrummet", emoji: "🛋️", taskIds: ["jul-plocka", "jul-damma", "jul-torka-ytor", "jul-dammsuga", "jul-moppa", "jul-piffa", "jul-pynta"] },
+  { id: "rosa-rummet", title: "Rosa rummet", emoji: "🌸", taskIds: ["jul-rosa-plocka", "jul-rosa-damma", "jul-rosa-bokhyllor", "jul-rosa-torka-ytor", "jul-rosa-dammsuga", "jul-rosa-moppa", "jul-rosa-piffa", "jul-rosa-pynta"] },
+  { id: "badrummet", title: "Badrummet", emoji: "🚿", taskIds: ["jul-bad-plocka", "jul-bad-silar", "jul-bad-matta-ut", "jul-bad-golv", "jul-bad-spegel", "jul-bad-toalett", "jul-bad-handfat", "jul-bad-dammsuga", "jul-bad-moppa", "jul-bad-pynta", "jul-bad-tillbaka"] },
+  { id: "ytterhallen", title: "Ytterhallen", emoji: "🥾", taskIds: ["jul-ytter-ut", "jul-ytter-damma", "jul-ytter-dammsuga", "jul-ytter-moppa", "jul-ytter-skor"] },
+  { id: "inre-hallen", title: "Inre hallen", emoji: "🚪", taskIds: ["jul-inre-plocka", "jul-inre-damma", "jul-inre-dammsuga", "jul-inre-moppa"] },
+  { id: "trappan", title: "Trappan upp", emoji: "🪜", taskIds: ["jul-trappa-damma", "jul-trappa-dammsuga", "jul-trappa-moppa"] },
+  { id: "koket", title: "Köket", emoji: "🍽️", taskIds: ["jul-kok-plocka", "jul-kok-skap", "jul-kok-kakel", "jul-kok-dammsuga", "jul-kok-moppa", "jul-kok-pynta"] },
+  { id: "badrummet-uppe", title: "Badrummet där uppe", emoji: "🛁", taskIds: ["jul-baduppe-matta", "jul-baduppe-plocka", "jul-baduppe-handfat", "jul-baduppe-spegel", "jul-baduppe-dammsuga", "jul-baduppe-moppa"] },
+  { id: "sassas-rum", title: "Sassas rum", emoji: "🛏️", visibleFrom: new Date(2026, 11, 22, 18, 0, 0), taskIds: ["jul-sassa-plocka", "jul-sassa-damma", "jul-sassa-dammsuga", "jul-sassa-moppa"] }
+];
+
+async function loadJulstad() {
+  if (!isJulstadActive()) return null;
+  try {
+    const res = await fetch(JULSTAD_WORKER_URL + "/julstad");
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (e) {
+    return null;
+  }
+}
+
+function renderJulstad(data) {
+  const card = document.getElementById("julstad-card");
+  if (!isJulstadActive() || !data) {
+    card.hidden = true;
+    return;
+  }
+  card.hidden = false;
+
+  const done = data.done || {};
+  const stars = data.stars || 0;
+  const tomtar = Math.floor(stars / 5);
+  const starsTillNext = stars % 5;
+
+  const rooms = JULSTAD_ROOMS.filter((r) => !r.visibleFrom || new Date() >= r.visibleFrom);
+  const rows = rooms
+    .map((room) => {
+      const doneCount = room.taskIds.filter((id) => done[id]).length;
+      const klart = doneCount === room.taskIds.length;
+      return `
+        <div class="julstad-room-row">
+          <span class="julstad-room-emoji">${room.emoji}</span>
+          <span class="julstad-room-title">${room.title}</span>
+          <span class="pill${klart ? " on" : ""}">${doneCount}/${room.taskIds.length}${klart ? " ✓" : ""}</span>
+        </div>`;
+    })
+    .join("");
+
+  card.innerHTML = `
+    <div class="card-head">
+      <span class="who">🎄 Julstäd</span>
+      <span class="app">delat mellan Sassa, Olle och Emil</span>
+      <span class="spacer"></span>
+    </div>
+    <div class="julstad-stars-row">⭐ ${stars} stjärnor samlade, ${tomtar} skumtomtar intjänade (${starsTillNext}/5 till nästa)</div>
+    <div class="julstad-room-rows">${rows}</div>
+  `;
+}
+
 let adminKey = localStorage.getItem(KEY_STORAGE) || "";
 let summaries = {};
 
@@ -75,7 +149,10 @@ async function fetchSummary(app) {
 
 async function loadAll() {
   document.getElementById("updated").textContent = "Hämtar...";
-  const results = await Promise.all(APPS.map((a) => fetchSummary(a)));
+  const [results, julstadData] = await Promise.all([
+    Promise.all(APPS.map((a) => fetchSummary(a))),
+    loadJulstad()
+  ]);
   APPS.forEach((a, i) => (summaries[a.id] = results[i]));
 
   if (results.some((r) => r.status === "fel-nyckel")) {
@@ -83,6 +160,7 @@ async function loadAll() {
     return;
   }
 
+  renderJulstad(julstadData);
   render();
   const nu = new Date();
   document.getElementById("updated").textContent =
